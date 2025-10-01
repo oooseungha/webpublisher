@@ -53,7 +53,8 @@ button:hover {
   position: absolute;
   bottom: 80px;
   left: 50%;
-  transform: translateX(-50%);
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
   text-align: center;
   font-size: 25px;
   color: #F3F1E1;
@@ -65,48 +66,93 @@ button:hover {
 .scroll_indicator .scroll_arrow {
   display: block;
   margin: 0 auto 5px;
-  animation: bounce 1.2s infinite;
+  -webkit-animation: bounce 1.2s infinite;
+          animation: bounce 1.2s infinite;
+}
+
+@-webkit-keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+    opacity: 1;
+  }
+  40% {
+    -webkit-transform: translateY(8px);
+            transform: translateY(8px);
+    opacity: 0.7;
+  }
+  60% {
+    -webkit-transform: translateY(4px);
+            transform: translateY(4px);
+    opacity: 0.85;
+  }
 }
 
 @keyframes bounce {
   0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
     opacity: 1;
   }
   40% {
-    transform: translateY(8px);
+    -webkit-transform: translateY(8px);
+            transform: translateY(8px);
     opacity: 0.7;
   }
   60% {
-    transform: translateY(4px);
+    -webkit-transform: translateY(4px);
+            transform: translateY(4px);
     opacity: 0.85;
   }
 }
+
 /* ---- keyframes ---- */
-@keyframes rotate {
+@-webkit-keyframes rotate {
   from {
-    transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
   }
   to {
-    transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
   }
 }
+@keyframes rotate {
+  from {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+
 /* ---- section_01 ---- */
 .section_01 {
   width: 100%;
   height: 100vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
+
 .section_01 .main_animation .spin {
   font-size: 300px;
   font-family: "Montserrat", sans-serif;
   font-weight: bold;
   color: #9BDBF5;
   display: inline-block;
-  animation: rotate 4s linear infinite;
-  transform-origin: 50% 35%;
+  -webkit-animation: rotate 4s linear infinite;
+          animation: rotate 4s linear infinite;
+  -webkit-transform-origin: 50% 35%;
+          transform-origin: 50% 35%;
 }
 
 /* ---- section_02 ---- */
@@ -114,13 +160,21 @@ button:hover {
   width: 100%;
   height: 100vh;
   background: transparent;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
+
 .section_02 .title_wrap {
   margin-right: 50px;
 }
+
 .section_02 .title_wrap .title_symbol {
   font-size: 128px;
   font-family: "Montserrat", sans-serif;
@@ -129,32 +183,41 @@ button:hover {
   float: left;
   margin: 50px 50px 0 0;
 }
+
 .section_02 .title_wrap .main_title {
   font-family: "Rubik Bubbles", system-ui;
   color: #F3F1E1;
   -webkit-text-stroke: 1px #333;
   font-size: 96px;
   letter-spacing: -3px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
 }
-.section_02 .title_wrap .title_f {
+
+.section_02 .title_wrap .title_1 {
   color: #CADAA3;
 }
-.section_02 .title_wrap .title_e {
+
+.section_02 .title_wrap .title_2 {
   color: #FFCBB5;
 }
-.section_02 .title_wrap .title_o {
+
+.section_02 .title_wrap .title_3 {
   color: #EBD0D6;
 }
-.section_02 .title_wrap .title_l {
+
+.section_02 .title_wrap .title_4 {
   color: #C7EFFF;
 }
+
 .section_02 .portfolio_index p {
   font-family: "Rubik Spray Paint", system-ui;
   color: #F3F1E1;
   font-size: 40px;
   border-bottom: 3px solid transparent;
-  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
 }
 
 /* ---- section_03 ---- */
@@ -163,11 +226,13 @@ button:hover {
   height: 100vh;
   background-color: #CADAA3;
 }
+
 .section_03 .profile_image {
   width: 490px;
   height: 475px;
   margin: 20px auto 40px auto;
 }
+
 .section_03 .introduction {
   width: 720px;
   height: 170px;
@@ -177,9 +242,11 @@ button:hover {
   text-align: center;
   padding-top: 40px;
 }
+
 .section_03 .introduction .introduction_title span {
   font-size: 32px;
 }
+
 .section_03 .introduction span {
   font-size: 20px;
 }
@@ -190,71 +257,99 @@ button:hover {
   height: 100vh;
   background-color: #C1D09C;
 }
+
 .section_04 .profile_wrap {
   width: 1180px;
   height: 670px;
   margin: 0 auto;
   background-color: #F3F1E1;
   border-radius: 50px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
 }
+
 .section_04 .profile_wrap p {
   line-height: 30px;
   color: #333;
 }
+
 .section_04 .profile_wrap .profile_index {
   font-family: "Rubik", sans-serif;
   font-weight: 900;
   font-size: 24px;
 }
+
 .section_04 .profile_wrap .profile_01, .section_04 .profile_wrap .profile_02 {
   margin-bottom: 20px;
 }
+
 .section_04 .profile_wrap .profile_01 .profile_index {
   color: #FF7979;
 }
+
 .section_04 .profile_wrap .profile_02 .profile_index {
   color: #FF8653;
 }
+
 .section_04 .profile_wrap .profile_03 .profile_index {
   color: #53BED0;
 }
+
 .section_04 .profile_wrap .profile_04 .profile_index {
   color: #7CBF00;
   margin-bottom: 60px;
 }
+
 .section_04 .profile_wrap .profile_left_box {
   margin: 90px 170px 0 125px;
 }
+
 .section_04 .profile_wrap .profile_right_box {
   margin: 90px 125px 0 0;
 }
+
 .section_04 .profile_wrap .profile_right_box .skill_row {
   width: 460px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: space-between;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
   justify-items: center;
   margin-bottom: 30px;
 }
+
 .section_04 .profile_wrap .profile_right_box .skill_row .skill_box {
   text-align: center;
   width: 90px;
   height: 90px;
   margin-bottom: 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   position: relative;
 }
+
 .section_04 .profile_wrap .profile_right_box .skill_row .skill_box .skill_img {
   width: 50px;
   margin-bottom: 10px;
   position: absolute;
   top: 0;
 }
+
 .section_04 .profile_wrap .profile_right_box .skill_row .skill_box .figma {
   width: 38px;
 }
+
 .section_04 .profile_wrap .profile_right_box .skill_row .skill_box p {
   font-weight: bold;
   color: #666;
@@ -268,29 +363,44 @@ button:hover {
 .section_05 {
   width: 100%;
   height: 100vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   position: relative;
 }
+
 .section_05 .section_title {
   line-height: normal;
   position: absolute;
   margin-top: 30px;
   -webkit-text-stroke: 0.7px #333;
 }
+
 .section_05 .background_balloon .project_gnb {
   width: 800px;
   margin: 100px auto 0 auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
   gap: 40px;
-  justify-content: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
 }
+
 .section_05 .background_balloon .project_gnb li {
   width: 160px;
   letter-spacing: normal;
   cursor: pointer;
 }
+
 .section_05 .background_balloon .project_gnb li .project_num {
   margin: 0 auto;
   font-family: "Rubik Bubbles", system-ui;
@@ -301,6 +411,7 @@ button:hover {
   margin-bottom: 10px;
   border-bottom: 3px solid transparent;
 }
+
 .section_05 .background_balloon .project_gnb li .project_title {
   font-family: "Rubik Bubbles", system-ui;
   font-size: 18px;
@@ -308,85 +419,113 @@ button:hover {
   -webkit-text-stroke: 0.5px #333;
   text-align: center;
 }
+
 .section_05 .background_balloon .project_gnb li:hover .project_num {
   border-bottom: 3px solid #E6DC86;
 }
+
 .section_05 .background_balloon .project_gnb li:hover .project_title {
   color: #CADAA3;
 }
+
 .section_05 .background_balloon .project_gnb li.active .project_num {
   border-bottom: 3px solid #E6DC86;
 }
+
 .section_05 .background_balloon .project_gnb li.active .project_title {
   color: #CADAA3;
 }
+
 .section_05 .background_balloon .swiper-button-prev {
   font-weight: 900;
   color: #ccc;
   left: 300px;
 }
+
 .section_05 .background_balloon .swiper-button-prev:hover {
   color: #333;
 }
+
 .section_05 .background_balloon .swiper-button-next {
   font-weight: 900;
   color: #ccc;
   right: 300px;
 }
+
 .section_05 .background_balloon .swiper-button-next:hover {
   color: #333;
 }
+
 .section_05 .background_balloon .project {
   width: 700px;
   margin: 0 auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   padding-top: 40px;
 }
+
 .section_05 .background_balloon .project .project_mockup {
   width: 220px;
   padding-bottom: 30px;
 }
+
 .section_05 .background_balloon .project p {
   margin-bottom: 10px;
 }
+
 .section_05 .background_balloon .project .project_index {
   font-family: "Rubik Bubbles", system-ui;
   font-size: 18px;
   color: #666;
   letter-spacing: normal;
 }
+
 .section_05 .background_balloon .project .project_name {
   font-family: "Rubik", sans-serif;
   font-weight: 900;
   font-size: 36px;
   color: #8FBEE5;
 }
+
 .section_05 .background_balloon .project .project_concept {
   font-weight: bold;
   font-size: 20px;
   color: #666;
 }
+
 .section_05 .background_balloon .project .project_info {
   font-weight: bold;
   color: #666;
 }
+
 .section_05 .background_balloon .project_02 .project_name {
   color: #EA6985;
 }
+
 .section_05 .background_balloon .project_03 .project_name {
   color: #C897C4;
 }
+
 .section_05 .background_balloon .project_04 .project_name {
   color: #FF8653;
 }
+
 .section_05 .background_balloon .project_05 .project_mockup {
   width: 110px;
 }
+
 .section_05 .background_balloon .project_05 .project_name {
   color: #FFA12D;
 }
+
 .section_05 .background_balloon button {
   margin-top: 40px;
 }
@@ -396,46 +535,65 @@ button:hover {
   width: 100%;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   position: absolute;
   top: 0;
   left: 0;
   display: none;
   z-index: 999;
 }
+
 .modal .swiper-button {
   font-family: "Rubik", sans-serif;
   font-weight: 900;
   font-size: 18px;
 }
+
 .modal .swiper-button span {
   margin-right: 10px;
   letter-spacing: 0;
 }
+
 .modal .swiper-button-prev {
   color: #ccc;
   left: 410px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
 }
+
 .modal .swiper-button-prev span {
   float: right;
   margin: 0 0 0 10px;
 }
+
 .modal .swiper-button-prev:hover {
   color: #333;
 }
+
 .modal .swiper-button-prev span {
-  order: 2;
+  -webkit-box-ordinal-group: 3;
+      -ms-flex-order: 2;
+          order: 2;
 }
+
 .modal .swiper-button-next {
   color: #ccc;
   right: 410px;
 }
+
 .modal .swiper-button-next:hover {
   color: #333;
 }
+
 .modal .modal_wrap {
   width: 940px;
   height: 750px;
@@ -444,6 +602,7 @@ button:hover {
   overflow: hidden;
   position: relative;
 }
+
 .modal .modal_wrap .modal_x_btn {
   width: 30px;
   height: 30px;
@@ -454,20 +613,24 @@ button:hover {
   cursor: pointer;
   z-index: 99999;
 }
+
 .modal .modal_wrap .modal_title {
   width: 700px;
   margin: 70px auto 20px auto;
 }
+
 .modal .modal_wrap .modal_title .modal_title_num {
   font-family: "Rubik Bubbles", system-ui;
   font-size: 14px;
   color: #666;
   letter-spacing: normal;
 }
+
 .modal .modal_wrap .modal_title .modal_title_info {
   font-size: 14px;
   color: #999;
 }
+
 .modal .modal_wrap .modal_title .modal_project_title {
   font-family: "Rubik", sans-serif;
   font-weight: 900;
@@ -476,72 +639,98 @@ button:hover {
   border-bottom: 3px solid #E6DC86;
   padding: 10px 0;
 }
+
 .modal .modal_wrap .project_02_text .modal_project_title {
   color: #EA6985;
 }
+
 .modal .modal_wrap .project_03_text .modal_project_title {
   color: #C897C4;
 }
+
 .modal .modal_wrap .project_04_text .modal_project_title {
   color: #FF8653;
 }
+
 .modal .modal_wrap .project_05_text .modal_project_title {
   color: #FFA12D;
 }
+
 .modal .modal_wrap .modal_text {
   margin-bottom: 20px;
 }
+
 .modal .modal_wrap .modal_text p {
   font-size: 20px;
   color: #333;
   font-weight: bold;
 }
+
 .modal .modal_wrap .modal_text span {
   font-size: 14px;
   color: #666;
 }
+
 .modal .modal_wrap .modal_left_box {
   width: 340px;
   float: left;
   margin-left: 120px;
 }
+
 .modal .modal_wrap .modal_left_box .icon_box {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
   gap: 15px;
   margin: 17px 0 10px 0;
 }
+
 .modal .modal_wrap .modal_left_box .icon_box .modal_icon {
   width: auto;
   height: 45px;
 }
+
 .modal .modal_wrap .modal_left_box .icon_box .modal_icon img {
   width: auto;
   height: 100%;
 }
+
 .modal .modal_wrap .modal_right_box {
   width: 340px;
   float: right;
   margin-right: 120px;
 }
+
 .modal .modal_wrap .episode_box {
   width: 700px;
   margin: 0 auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
 }
+
 .modal .modal_wrap .button_box {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
   margin: 30px 0;
 }
+
 .modal .modal_wrap .button_box button {
   display: block;
   margin: 0 20px 20px 0;
 }
+
 .modal .modal_wrap .button_box a {
   display: block;
   margin-bottom: 20px;
 }
+
 .modal .modal_wrap .button_box button:last-child, .modal .modal_wrap .button_box a:last-child {
   margin-bottom: 0;
 }
@@ -549,53 +738,86 @@ button:hover {
 .project_03_text .button_box,
 .project_04_text .button_box,
 .project_05_text .button_box {
-  justify-content: space-between;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
 }
+
 .project_03_text .button_box button,
 .project_04_text .button_box button,
 .project_05_text .button_box button {
-  width: 330px;
+  width: calc(660px / 2);
 }
 
 /* ---- section_06 ---- */
 .section_06 {
   width: 100%;
   height: 100vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   position: relative;
 }
+
 .section_06 .contact_title {
   width: 800px;
   margin: 0 auto 60px auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
+
 .section_06 .contact_title p {
   font-family: "Rubik Bubbles", system-ui;
   font-size: 128px;
   -webkit-text-stroke: 1px #333;
   color: #F3F1E1;
 }
+
 .section_06 .contact_title div {
   width: 100px;
 }
+
 .section_06 .contact_info {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
+
 .section_06 .contact_info div {
   width: 850px;
   height: 80px;
   background-color: #E9E5C3;
   border-radius: 50px;
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   margin-bottom: 20px;
 }
+
 .section_06 .contact_info div .info_title {
   width: 360px;
   font-family: "Rubik", sans-serif;
@@ -603,4 +825,5 @@ button:hover {
   font-size: 32px;
   color: #7CBF00;
   text-align: center;
-}/*# sourceMappingURL=main.css.map */
+}
+/*# sourceMappingURL=main.css.map */
